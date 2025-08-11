@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chukwuma Joshua Mgbeosorochukwu - CV</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c5e92;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --text: #333;
+            --gray: #6c757d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .cv-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        
+        .title {
+            font-size: 1.3rem;
+            font-weight: 400;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+        }
+        
+        /* Main Content Styles */
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 30px;
+        }
+        
+        .left-column {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+            border-right: 1px solid #eee;
+        }
+        
+        .right-column {
+            flex: 1;
+            min-width: 300px;
+            padding-left: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 3px solid var(--secondary);
+            display: inline-block;
+        }
+        
+        /* Summary Section */
+        .summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        /* Skills Section */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .skill-category {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .skill-category h3 {
+            color: var(--dark);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+        
+        .skills-list {
+            list-style: none;
+        }
+        
+        .skills-list li {
+            margin-bottom: 8px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .skills-list li:before {
+            content: "•";
+            color: var(--accent);
+            position: absolute;
+            left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Experience Section */
+        .experience-item, .education-item {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #eaeaea;
+        }
+        
+        .experience-item:last-child, .education-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .job-title {
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+        }
+        
+        .company, .school {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        .responsibilities {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        
+        .responsibilities li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .responsibilities li:before {
+            content: "▹";
+            color: var(--accent);
+            position: absolute;
+            left: 0;
+        }
+        
+        /* Education Section */
+        .degree {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 15px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .left-column, .right-column {
+                padding: 0;
+                border: none;
+            }
+            
+            .content {
+                flex-direction: column;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .name {
+                font-size: 2rem;
+            }
+        }
+        
+        .keyword {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: var(--primary);
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <div class="cv-container">
+        <!-- Header Section -->
+        <header class="header">
+            <h1 class="name">Chukwuma Joshua Mgbeosorochukwu</h1>
+            <div class="title">Virtual Assistant & Programming Specialist</div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>09027336448</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>09027336448 (WhatsApp)</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <span>joshmgb4@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Nigeria</span>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Left Column -->
+            <div class="left-column">
+                <!-- Professional Summary -->
+                <div class="section">
+                    <h2 class="section-title">Professional Summary</h2>
+                    <div class="summary">
+                        <p>Highly skilled <span class="keyword">Virtual Assistant</span> with a strong background in <span class="keyword">Computer Science</span> and expertise in <span class="keyword">programming</span>. Proven ability to manage administrative tasks efficiently while leveraging technical skills to optimize workflows and solve complex problems. Adept at multitasking, communication, and adapting to new technologies.</p>
+                    </div>
+                </div>
+                
+                <!-- Skills Section -->
+                <div class="section">
+                    <h2 class="section-title">Skills & Competencies</h2>
+                    <div class="skills-container">
+                        <div class="skill-category">
+                            <h3>Virtual Assistant Skills</h3>
+                            <ul class="skills-list">
+                                <li><span class="keyword">Administrative Support</span></li>
+                                <li><span class="keyword">Calendar Management</span></li>
+                                <li><span class="keyword">Email Management</span></li>
+                                <li><span class="keyword">Customer Service</span></li>
+                                <li><span class="keyword">Data Entry & Research</span></li>
+                                <li><span class="keyword">Project Coordination</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h3>Technical Skills</h3>
+                            <ul class="skills-list">
+                                <li><span class="keyword">Programming</span> (Python, JavaScript)</li>
+                                <li><span class="keyword">Web Development</span> (HTML, CSS)</li>
+                                <li><span class="keyword">Database Management</span></li>
+                                <li><span class="keyword">Technical Support</span></li>
+                                <li><span class="keyword">Process Automation</span></li>
+                                <li><span class="keyword">Microsoft Office Suite</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-container" style="margin-top: 20px;">
+                        <div class="skill-category">
+                            <h3>Soft Skills</h3>
+                            <ul class="skills-list">
+                                <li><span class="keyword">Communication</span></li>
+                                <li><span class="keyword">Time Management</span></li>
+                                <li><span class="keyword">Problem Solving</span></li>
+                                <li><span class="keyword">Adaptability</span></li>
+                                <li><span class="keyword">Attention to Detail</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="skill-category">
+                            <h3>Tools & Platforms</h3>
+                            <ul class="skills-list">
+                                <li><span class="keyword">Slack</span>, <span class="keyword">Trello</span></li>
+                                <li><span class="keyword">Zoom</span>, <span class="keyword">Microsoft Teams</span></li>
+                                <li><span class="keyword">Google Workspace</span></li>
+                                <li><span class="keyword">CRM Software</span></li>
+                                <li><span class="keyword">Git & GitHub</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Column -->
+            <div class="right-column">
+                <!-- Experience Section -->
+                <div class="section">
+                    <h2 class="section-title">Professional Experience</h2>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Technical Virtual Assistant</div>
+                        <div class="company">Remote Solutions Ltd.</div>
+                        <div class="date">January 2021 - Present</div>
+                        <ul class="responsibilities">
+                            <li>Managed executive calendars, scheduled appointments, and coordinated virtual meetings for multiple clients</li>
+                            <li>Developed <span class="keyword">Python scripts</span> to automate repetitive administrative tasks, saving 10+ hours weekly</li>
+                            <li>Provided technical support for software applications and resolved client technical issues</li>
+                            <li>Created and maintained <span class="keyword">databases</span> for client information and project documentation</li>
+                            <li>Assisted in website updates using <span class="keyword">HTML/CSS</span> and content management systems</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Programming Support Specialist</div>
+                        <div class="company">TechBridge Solutions</div>
+                        <div class="date">June 2019 - December 2020</div>
+                        <ul class="responsibilities">
+                            <li>Provided programming assistance and debugging support for junior developers</li>
+                            <li>Developed and maintained documentation for software projects</li>
+                            <li>Assisted in quality assurance testing and bug reporting</li>
+                            <li>Created custom scripts to automate report generation and data processing</li>
+                            <li>Trained non-technical staff on using specialized software tools</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Education Section -->
+                <div class="section">
+                    <h2 class="section-title">Education</h2>
+                    
+                    <div class="education-item">
+                        <div class="degree">Higher National Diploma (HND) in Computer Science</div>
+                        <div class="school">Enugu State Polytechnic (ESPOLY)</div>
+                        <div class="date">2015 - 2019</div>
+                        <ul class="responsibilities">
+                            <li>Specialized in software development and database systems</li>
+                            <li>Completed coursework in programming languages, algorithms, and web technologies</li>
+                            <li>Final project: Developed an automated appointment scheduling system</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Projects Section -->
+                <div class="section">
+                    <h2 class="section-title">Key Projects</h2>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Virtual Assistant Task Automation System</div>
+                        <ul class="responsibilities">
+                            <li>Designed and implemented a <span class="keyword">Python-based automation system</span> for email sorting and response templates</li>
+                            <li>Integrated with calendar APIs to automate meeting scheduling and reminders</li>
+                            <li>Reduced administrative task time by 40% for client teams</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Client Database Management Portal</div>
+                        <ul class="responsibilities">
+                            <li>Developed a secure web portal for client information management using <span class="keyword">JavaScript</span> and SQL</li>
+                            <li>Implemented search functionality and reporting features</li>
+                            <li>Ensured GDPR compliance for client data handling</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer -->
+        <footer class="footer">
+            <p>References available upon request | Designed to be ATS-friendly</p>
+        </footer>
+    </div>
+</body>
+</html>
